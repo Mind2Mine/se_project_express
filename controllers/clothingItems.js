@@ -8,7 +8,7 @@ const {
 const getItems = (req, res) => {
   ClothingItem.find({})
     .then((items) => {
-      res.status(200).send(items);
+      res.send(items);
     })
     .catch((err) => {
       console.error(err);
@@ -31,14 +31,14 @@ const createItem = (req, res) => {
       console.error(err);
 
       if (err.name === "ValidationError" || err.name === "CastError") {
-        res.status(BAD_REQUEST).send({
-          message: err.message,
-        });
-      } else {
-        res.status(INTERNAL_SERVER_ERROR).send({
-          message: "An error has occurred on the server.",
+        return res.status(BAD_REQUEST).send({
+          message: "Invalid data",
         });
       }
+
+      return res.status(INTERNAL_SERVER_ERROR).send({
+        message: "An error has occurred on the server.",
+      });
     });
 };
 

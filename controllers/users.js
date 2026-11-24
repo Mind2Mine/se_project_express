@@ -8,7 +8,7 @@ const {
 const getUsers = (req, res) => {
   User.find({})
     .then((users) => {
-      res.status(200).send(users);
+      res.send(users);
     })
     .catch((err) => {
       console.error(err);
@@ -25,7 +25,7 @@ const getUser = (req, res) => {
   User.findById(userId)
     .orFail()
     .then((user) => {
-      res.status(200).send(user);
+      res.send(user);
     })
     .catch((err) => {
       console.error(err);
@@ -57,14 +57,14 @@ const createUser = (req, res) => {
       console.error(err);
 
       if (err.name === "ValidationError") {
-        res.status(BAD_REQUEST).send({
-          message: err.message,
-        });
-      } else {
-        res.status(INTERNAL_SERVER_ERROR).send({
-          message: "An error has occurred on the server.",
+        return res.status(BAD_REQUEST).send({
+          message: "Invalid data",
         });
       }
+
+      return res.status(INTERNAL_SERVER_ERROR).send({
+        message: "An error has occurred on the server.",
+      });
     });
 };
 

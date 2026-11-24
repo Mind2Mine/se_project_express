@@ -12,7 +12,7 @@ const handleError = (err, req, res, next) => {
     });
   } else if (err.name === "ValidationError" || err.name === "CastError") {
     res.status(BAD_REQUEST).send({
-      message: err.message,
+      message: "Invalid data",
     });
   } else if (err.name === "DocumentNotFoundError") {
     res.status(NOT_FOUND).send({

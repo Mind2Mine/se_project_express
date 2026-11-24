@@ -42,11 +42,21 @@ test("Sprint 12 API integration checks against local MongoDB", async (t) => {
       body: responseBody,
     };
   };
-  const expectError = async (path, method, body, status) => {
+  const expectError = async (
+    path,
+    method,
+    body,
+    status,
+    message = undefined
+  ) => {
     const result = await request(path, method, body);
     assert.equal(result.status, status);
     assert.deepEqual(Object.keys(result.body), ["message"]);
     assert.equal(typeof result.body.message, "string");
+
+    if (message !== undefined) {
+      assert.equal(result.body.message, message);
+    }
   };
   const user = {
     name: "API Test User",
@@ -92,7 +102,7 @@ test("Sprint 12 API integration checks against local MongoDB", async (t) => {
       ];
       await Promise.all(
         invalid.map(async (body) => {
-          await expectError("/users", "POST", body, 400);
+          await expectError("/users", "POST", body, 400, "Invalid data");
         })
       );
       await expectError("/users/invalid", "GET", undefined, 400);
@@ -106,7 +116,7 @@ test("Sprint 12 API integration checks against local MongoDB", async (t) => {
         ...user,
         avatar: "invalid",
       });
-      assert.ok(result.body.message.includes("You must enter a valid URL"));
+      assert.deepEqual(result.body, { message: "Invalid data" });
     }
   );
   await t.test(
@@ -142,7 +152,7 @@ test("Sprint 12 API integration checks against local MongoDB", async (t) => {
     ];
     await Promise.all(
       invalid.map(async (body) => {
-        await expectError("/items", "POST", body, 400);
+        await expectError("/items", "POST", body, 400, "Invalid data");
       })
     );
   });

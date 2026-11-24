@@ -1,8 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
-const usersRouter = require("./routes/users");
-const itemsRouter = require("./routes/clothingItems");
+const router = require("./routes");
 const { NOT_FOUND, handleError } = require("./utils/errors");
 
 const { PORT = 3001 } = process.env;
@@ -18,8 +17,7 @@ app.use((req, res, next) => {
   req.user = { _id: "6b05f8afb1e7711d9e1ecd66" };
   next();
 });
-app.use("/users", usersRouter);
-app.use("/items", itemsRouter);
+app.use("/", router);
 app.use((req, res) => {
   res.status(NOT_FOUND).send({ message: "Requested resource not found" });
 });
