@@ -1,0 +1,136 @@
+const ClothingItem = require("../models/clothingItem");
+const {
+  BAD_REQUEST,
+  NOT_FOUND,
+  INTERNAL_SERVER_ERROR,
+} = require("../utils/errors");
+
+const getItems = (req, res) => {
+  ClothingItem.find({})
+    .then((items) => {
+      res.status(200).send(items);
+    })
+    .catch((err) => {
+      console.error(err);
+
+      res.status(INTERNAL_SERVER_ERROR).send({
+        message: "An error has occurred on the server.",
+      });
+    });
+};
+
+const createItem = (req, res) => {
+  const { name, weather, imageUrl } = req.body;
+  const owner = req.user._id;
+
+  ClothingItem.create({ name, weather, imageUrl, owner })
+    .then((item) => {
+      res.status(201).send(item);
+    })
+    .catch((err) => {
+      console.error(err);
+
+      if (err.name === "ValidationError" || err.name === "CastError") {
+        res.status(BAD_REQUEST).send({
+          message: err.message,
+        });
+      } else {
+        res.status(INTERNAL_SERVER_ERROR).send({
+          message: "An error has occurred on the server.",
+        });
+      }
+    });
+};
+
+const deleteItem = (req, res) => {
+  const { id } = req.params;
+
+  ClothingItem.findByIdAndDelete(id)
+    .orFail()
+    .then((item) => {
+      res.status(200).send(item);
+    })
+    .catch((err) => {
+      console.error(err);
+
+      if (err.name === "CastError") {
+        res.status(BAD_REQUEST).send({
+          message: "Invalid clothing item ID",
+        });
+      } else if (err.name === "DocumentNotFoundError") {
+        res.status(NOT_FOUND).send({
+          message: "Clothing item not found",
+        });
+      } else {
+        res.status(INTERNAL_SERVER_ERROR).send({
+          message: "An error has occurred on the server.",
+        });
+      }
+    });
+};
+
+const likeItem = (req, res) => {
+  const { id } = req.params;
+  const userId = req.user._id;
+
+  ClothingItem.findByIdAndUpdate(
+    id,
+    { $addToSet: { likes: userId } },
+    { new: true }
+  )
+    .orFail()
+    .then((item) => {
+      res.status(200).send(item);
+    })
+    .catch((err) => {
+      console.error(err);
+
+      if (err.name === "CastError") {
+        res.status(BAD_REQUEST).send({
+          message: "Invalid clothing item ID",
+        });
+      } else if (err.name === "DocumentNotFoundError") {
+        res.status(NOT_FOUND).send({
+          message: "Clothing item not found",
+        });
+      } else {
+        res.status(INTERNAL_SERVER_ERROR).send({
+          message: "An error has occurred on the server.",
+        });
+      }
+    });
+};
+
+const unlikeItem = (req, res) => {
+  const { id } = req.params;
+  const userId = req.user._id;
+
+  ClothingItem.findByIdAndUpdate(
+    id,
+    { $pull: { likes: userId } },
+    { new: true }
+  )
+    .orFail()
+    .then((item) => {
+      res.status(200).send(item);
+    })
+    .catch((err) => {
+      console.error(err);
+
+      if (err.name === "CastError") {
+        res.status(BAD_REQUEST).send({
+          message: "Invalid clothing item ID",
+        });
+      } else if (err.name === "DocumentNotFoundError") {
+        res.status(NOT_FOUND).send({
+          message: "Clothing item not found",
+        });
+      } else {
+        res.status(INTERNAL_SERVER_ERROR).send({
+          message: "An error has occurred on the server.",
+        });
+      }
+    });
+};
+
+module.exports = { getItems, createItem, deleteItem, likeItem, unlikeItem };

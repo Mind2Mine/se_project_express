@@ -1,0 +1,21 @@
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependencies and package cache
+node_modules/
+.npm/
+
+# Local environment and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+.idea/
+.vscode/
+
+# TripleTen test harness downloaded by GitHub Actions
+se-actions-tests-p/
