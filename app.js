@@ -13,10 +13,6 @@ app.use(
   })
 );
 app.use(express.json());
-app.use((req, res, next) => {
-  req.user = { _id: "6b05f8afb1e7711d9e1ecd66" };
-  next();
-});
 app.use("/", router);
 app.use((req, res) => {
   res.status(NOT_FOUND).send({ message: "Requested resource not found" });

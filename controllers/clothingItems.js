@@ -1,6 +1,7 @@
 const ClothingItem = require("../models/clothingItem");
 const {
   BAD_REQUEST,
+  FORBIDDEN,
   NOT_FOUND,
   INTERNAL_SERVER_ERROR,
 } = require("../utils/errors");
@@ -45,10 +46,23 @@ const createItem = (req, res) => {
 const deleteItem = (req, res) => {
   const { id } = req.params;
 
-  ClothingItem.findByIdAndDelete(id)
+  ClothingItem.findById(id)
     .orFail()
     .then((item) => {
-      res.status(200).send(item);
+      if (!item.owner.equals(req.user._id)) {
+        return res.status(FORBIDDEN).send({
+          message: "You can only delete your own clothing items",
+        });
+      }
+
+      return ClothingItem.findOneAndDelete({
+        _id: id,
+        owner: req.user._id,
+      })
+        .orFail()
+        .then((deletedItem) => {
+          res.status(200).send(deletedItem);
+        });
     })
     .catch((err) => {
       console.error(err);
