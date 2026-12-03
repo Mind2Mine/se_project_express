@@ -18,7 +18,9 @@ const auth = (req, res, next) => {
       algorithms: ["HS256"],
     });
   } catch (err) {
-    return res.status(UNAUTHORIZED).send({ message: "Invalid or expired token" });
+    return res
+      .status(UNAUTHORIZED)
+      .send({ message: "Invalid or expired token" });
   }
 
   if (
@@ -26,7 +28,9 @@ const auth = (req, res, next) => {
     typeof payload._id !== "string" ||
     !mongoose.isObjectIdOrHexString(payload._id)
   ) {
-    return res.status(UNAUTHORIZED).send({ message: "Invalid or expired token" });
+    return res
+      .status(UNAUTHORIZED)
+      .send({ message: "Invalid or expired token" });
   }
 
   req.user = { _id: payload._id };

@@ -88,7 +88,9 @@ const updateCurrentUser = (req, res, next) => {
   const { name, avatar } = req.body;
 
   if (name === undefined && avatar === undefined) {
-    return res.status(BAD_REQUEST).send({ message: "Name or avatar is required" });
+    return res
+      .status(BAD_REQUEST)
+      .send({ message: "Name or avatar is required" });
   }
 
   return User.findByIdAndUpdate(

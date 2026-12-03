@@ -24,17 +24,17 @@ the variable is unset, the server generates a temporary secret at startup.
 
 ## API endpoints
 
-| Method | Endpoint | Auth | Request or action |
-| --- | --- | --- | --- |
-| POST | `/signup` | Public | Send `name`, `avatar`, `email`, and `password` |
-| POST | `/signin` | Public | Send `email` and `password` to receive `{ token }` |
-| GET | `/items` | Public | List clothing items |
-| GET | `/users/me` | Bearer | Get the signed-in user's profile |
-| PATCH | `/users/me` | Bearer | Update `name`, `avatar`, or both |
-| POST | `/items` | Bearer | Send `name`, `weather`, and `imageUrl` |
-| DELETE | `/items/:id` | Bearer | Delete an item you own |
-| PUT | `/items/:id/likes` | Bearer | Add your like |
-| DELETE | `/items/:id/likes` | Bearer | Remove your like |
+| Method | Endpoint           | Auth   | Request or action                                  |
+| ------ | ------------------ | ------ | -------------------------------------------------- |
+| POST   | `/signup`          | Public | Send `name`, `avatar`, `email`, and `password`     |
+| POST   | `/signin`          | Public | Send `email` and `password` to receive `{ token }` |
+| GET    | `/items`           | Public | List clothing items                                |
+| GET    | `/users/me`        | Bearer | Get the signed-in user's profile                   |
+| PATCH  | `/users/me`        | Bearer | Update `name`, `avatar`, or both                   |
+| POST   | `/items`           | Bearer | Send `name`, `weather`, and `imageUrl`             |
+| DELETE | `/items/:id`       | Bearer | Delete an item you own                             |
+| PUT    | `/items/:id/likes` | Bearer | Add your like                                      |
+| DELETE | `/items/:id/likes` | Bearer | Remove your like                                   |
 
 Use `Authorization: Bearer <token>` for protected endpoints. Creation returns
 HTTP 201. Other successes return HTTP 200. Errors contain a `message` with

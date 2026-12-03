@@ -12,7 +12,11 @@ const handleError = (err, req, res, next) => {
     res.status(BAD_REQUEST).send({
       message: "Invalid JSON request body",
     });
-  } else if (err.name === "ValidationError" || err.name === "CastError") {
+  } else if (
+    err.status === BAD_REQUEST ||
+    err.name === "ValidationError" ||
+    err.name === "CastError"
+  ) {
     res.status(BAD_REQUEST).send({
       message: "Invalid data",
     });
