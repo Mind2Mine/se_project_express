@@ -45,18 +45,15 @@ userSchema.statics.findUserByCredentials = function findUserByCredentials(
   email,
   password
 ) {
+  const User = this;
   const credentialsError = new Error("Incorrect email or password");
   credentialsError.status = UNAUTHORIZED;
 
-  if (
-    typeof email !== "string" ||
-    typeof password !== "string" ||
-    bcrypt.truncates(password)
-  ) {
+  if (typeof email !== "string" || typeof password !== "string") {
     return Promise.reject(credentialsError);
   }
 
-  return this.findOne({ email })
+  return User.findOne({ email })
     .select("+password")
     .then((user) => {
       if (!user || !user.password) {

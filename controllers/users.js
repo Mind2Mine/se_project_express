@@ -7,13 +7,9 @@ const { BAD_REQUEST, UNAUTHORIZED, CONFLICT } = require("../utils/errors");
 const createUser = (req, res, next) => {
   const { name, avatar, email, password } = req.body;
 
-  if (
-    typeof password !== "string" ||
-    password.length === 0 ||
-    bcrypt.truncates(password)
-  ) {
+  if (typeof password !== "string" || password.length === 0) {
     return res.status(BAD_REQUEST).send({
-      message: "Password must be a non-empty string of at most 72 bytes",
+      message: "Password must be a non-empty string",
     });
   }
 
