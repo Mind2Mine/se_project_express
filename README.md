@@ -57,3 +57,11 @@ The existing local API integration tests target Sprint 12 routes and require
 MongoDB. Use the Sprint 13 Postman checks for the authenticated API. The GitHub
 Actions workflow reads `sprint.txt` and runs the Sprint 13 checks on pushes to
 `main`.
+
+## Project 13 Pitch Video
+
+[Watch CatherineMasters-ProjectPitch-se_project_express-Project13 on Loom](https://www.loom.com/share/4c42b34fb1cd4873ad97df9a3089e902)
+
+The video covers Project 13's backend implementation, including user
+authentication, authorization, password security, JWT tokens, and protected
+routes.
